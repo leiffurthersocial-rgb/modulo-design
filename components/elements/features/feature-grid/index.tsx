@@ -96,7 +96,7 @@ export function FeatureGrid({ layout = "cards" }: { layout?: "cards" | "plain" |
 
 export default function Demo({ variant = "cards" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-6 font-s-body text-s-fg sm:p-10">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-6 font-s-body text-s-fg sm:p-10">
       <div className="w-full max-w-5xl">
         <p className="s-eyebrow">Why teams switch</p>
         <h2 className="s-display mt-2 mb-8 max-w-xl text-[clamp(1.75rem,4vw,2.75rem)]">

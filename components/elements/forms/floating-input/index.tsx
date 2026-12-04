@@ -76,7 +76,7 @@ export default function Demo({ variant = "outlined" }: { variant?: string }) {
   const appearance = variant as "outlined" | "filled" | "underline"
   const invalid = email.length > 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       <form className="grid w-full max-w-sm gap-4" onSubmit={(e) => e.preventDefault()}>
         <FloatingInput
           appearance={appearance}

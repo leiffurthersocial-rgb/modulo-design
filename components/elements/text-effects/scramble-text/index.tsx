@@ -67,7 +67,7 @@ export function ScrambleText({
 
 export default function Demo({ variant = "headline" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       {variant === "headline" && (
         <div className="max-w-2xl text-center">
           <ScrambleText

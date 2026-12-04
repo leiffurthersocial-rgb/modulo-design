@@ -117,7 +117,7 @@ const share = ["Copy link", "Messages", "Mail", "Notes", "Print", "Save to Files
 
 export default function Demo({ variant = "actions" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       {variant === "actions" ? (
         <BottomSheet trigger="Share" title="Share “Field notes”">
           <ul className="grid grid-cols-3 gap-3 py-3">

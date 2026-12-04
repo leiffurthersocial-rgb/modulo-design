@@ -79,7 +79,7 @@ export function OtpInput({
 export default function Demo({ variant = "six" }: { variant?: string }) {
   const [done, setDone] = useState<string | null>(null)
   return (
-    <div className="grid min-h-full place-items-center p-6 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-6 font-s-body text-s-fg">
       <div className="grid justify-items-center gap-4 text-center">
         <div>
           <h3 className="font-s-display text-xl font-semibold">Check your messages</h3>

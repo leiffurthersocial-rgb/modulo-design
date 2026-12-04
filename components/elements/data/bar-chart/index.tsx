@@ -186,7 +186,7 @@ export function BarChart({
 
 export default function Demo({ variant = "vertical" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-6 font-s-body text-s-fg sm:p-10">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-6 font-s-body text-s-fg sm:p-10">
       <div className="w-full max-w-2xl rounded-s-lg bg-s-surface p-6 s-line">
         <BarChart
           key={variant}

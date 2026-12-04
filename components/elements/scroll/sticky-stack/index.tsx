@@ -64,7 +64,7 @@ export function StickyStack({ offset = 16, children }: { offset?: number; childr
 
 export default function Demo({ variant = "tight" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-6 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-6 font-s-body text-s-fg">
       <div
         tabIndex={0}
         aria-label="Process (scrollable)"

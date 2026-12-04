@@ -86,7 +86,7 @@ export function CursorArea({
 
 export default function Demo({ variant = "ring" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] font-s-body text-s-fg">
       <CursorArea mode={variant as "ring" | "dot" | "blend"}>
         <div className="grid min-h-[22rem] place-items-center p-10 text-center">
           <div>

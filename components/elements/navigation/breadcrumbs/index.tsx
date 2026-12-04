@@ -74,7 +74,7 @@ export function Breadcrumbs({
 
 export default function Demo({ variant = "slash" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-6 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-6 font-s-body text-s-fg">
       <div className="w-full max-w-2xl rounded-s-lg bg-s-surface px-5 py-3 s-line">
         <Breadcrumbs separator={variant as "slash" | "chevron" | "dot"} />
       </div>

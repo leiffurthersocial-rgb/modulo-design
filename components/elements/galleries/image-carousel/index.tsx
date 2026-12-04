@@ -157,7 +157,7 @@ export function ImageCarousel({
 
 export default function Demo({ variant = "thumbs" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-6 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-6 font-s-body text-s-fg">
       <div className="w-full max-w-2xl">
         <ImageCarousel peek={variant === "peek"} thumbs={variant === "thumbs"} />
       </div>

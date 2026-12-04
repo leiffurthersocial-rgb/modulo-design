@@ -81,7 +81,7 @@ export function FlipCard({
 
 export default function Demo({ variant = "y" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       <div className="w-full max-w-[17rem]">
         <FlipCard
           key={variant}

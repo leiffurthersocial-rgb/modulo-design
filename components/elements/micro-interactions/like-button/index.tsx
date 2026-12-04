@@ -78,7 +78,7 @@ export function LikeButton({
 
 export default function Demo({ variant = "heart" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       <LikeButton
         key={variant}
         kind={variant as "heart" | "star" | "bookmark"}

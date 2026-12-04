@@ -58,7 +58,7 @@ const stats = [
 
 export default function Demo({ variant = "row" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-6 font-s-body text-s-fg sm:p-10">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-6 font-s-body text-s-fg sm:p-10">
       <dl
         className={`grid w-full max-w-4xl ${variant === "cards" ? "gap-3 sm:grid-cols-2 lg:grid-cols-4" : "divide-s-border max-sm:divide-y sm:grid-cols-4 sm:divide-x"}`}
       >

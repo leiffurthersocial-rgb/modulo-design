@@ -38,7 +38,7 @@ export function Skeleton({
 export default function Demo({ variant = "card" }: { variant?: string }) {
   const [loading, setLoading] = useState(true)
   return (
-    <div className="grid min-h-full place-items-center p-8 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-8 font-s-body text-s-fg">
       <div className="grid w-full max-w-sm gap-4">
         <div className="rounded-s-lg bg-s-surface p-5 s-line">
           {variant === "card" ? (

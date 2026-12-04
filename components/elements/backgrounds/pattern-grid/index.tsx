@@ -34,7 +34,7 @@ export function PatternBackground({
 
 export default function Demo({ variant = "grid" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-6 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-6 font-s-body text-s-fg">
       <div className="w-full max-w-3xl">
         <PatternBackground pattern={variant as keyof typeof patterns}>
           <div className="grid min-h-80 place-items-center p-10 text-center">

@@ -28,7 +28,7 @@ export function ShineButton({
 
 export default function Demo({ variant = "accent" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body">
       <div className="flex flex-wrap items-center justify-center gap-4">
         <ShineButton tone={variant as "accent" | "dark" | "outline"}>Start free trial</ShineButton>
         <ShineButton

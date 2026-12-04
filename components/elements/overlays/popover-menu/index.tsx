@@ -134,7 +134,7 @@ export default function Demo({ variant = "actions" }: { variant?: string }) {
           { label: "Delete", icon: "✕", danger: true, shortcut: "⌫" },
         ]
   return (
-    <div className="grid min-h-full place-items-start justify-center p-10 pt-14 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-start justify-center p-10 pt-14 font-s-body text-s-fg">
       <PopoverMenu
         label={
           <>

@@ -196,7 +196,7 @@ const rich: Option[] = [
 
 export default function Demo({ variant = "plain" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-start justify-center p-10 pt-16 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-start justify-center p-10 pt-16 font-s-body text-s-fg">
       {variant === "plain" && (
         <CustomSelect label="Studio location" options={plain} defaultValue="Kyoto" />
       )}

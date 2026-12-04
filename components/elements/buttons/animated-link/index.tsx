@@ -39,7 +39,7 @@ export function AnimatedLink({
 export default function Demo({ variant = "grow" }: { variant?: string }) {
   const effect = variant as keyof typeof effects
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       <p className="max-w-md text-xl leading-relaxed">
         Read the{" "}
         <AnimatedLink href="#" effect={effect} onClick={(e) => e.preventDefault()}>

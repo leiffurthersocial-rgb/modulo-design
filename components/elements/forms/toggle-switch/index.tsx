@@ -61,7 +61,7 @@ export default function Demo({ variant = "default" }: { variant?: string }) {
   const [a, setA] = useState(true)
   const [b, setB] = useState(false)
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body">
       <div className="flex flex-col gap-4">
         {variant === "default" && (
           <>

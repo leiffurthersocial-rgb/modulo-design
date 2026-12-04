@@ -90,7 +90,7 @@ const css = `
 export default function Demo({ variant = "bar" }: { variant?: string }) {
   const scroller = useRef<HTMLDivElement>(null)
   return (
-    <div className="grid min-h-full place-items-center p-6 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-6 font-s-body text-s-fg">
       <div
         ref={scroller}
         tabIndex={0}

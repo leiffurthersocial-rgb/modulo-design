@@ -68,7 +68,7 @@ export function MagneticButton({
 export default function Demo({ variant = "solid" }: { variant?: string }) {
   const v = (["solid", "outline", "ghost"].includes(variant) ? variant : "solid") as Variant
   return (
-    <div className="grid min-h-full place-items-center p-10">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10">
       <div className="flex flex-col items-center gap-6">
         <MagneticButton variant={v}>
           Get early access

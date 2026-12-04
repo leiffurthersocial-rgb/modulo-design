@@ -23,14 +23,16 @@ export function ModalDialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const close = () => ref.current?.close()
+  // Native dialogs focus their first control; `data-autofocus` picks a safer one
+  // (e.g. Cancel on a destructive confirm).
+  const open = () => {
+    ref.current?.showModal()
+    ref.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus()
+  }
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => ref.current?.showModal()}
-        className="s-btn s-btn-primary"
-      >
+      <button type="button" onClick={open} className="s-btn s-btn-primary">
         {trigger}
       </button>
       <dialog
@@ -88,7 +90,7 @@ export function ModalDialog({
 
 export default function Demo({ variant = "confirm" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       {variant === "confirm" && (
         <ModalDialog
           trigger="Delete project"
@@ -96,7 +98,7 @@ export default function Demo({ variant = "confirm" }: { variant?: string }) {
           size="sm"
           actions={
             <>
-              <button value="cancel" className="s-btn s-btn-secondary" autoFocus>
+              <button value="cancel" className="s-btn s-btn-secondary" data-autofocus>
                 Cancel
               </button>
               <button value="delete" className="s-btn s-btn-primary">

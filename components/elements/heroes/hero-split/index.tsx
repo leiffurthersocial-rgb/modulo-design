@@ -105,7 +105,7 @@ export function HeroSplit({ align = "left" }: { align?: "left" | "center" | "rev
 
 export default function Demo({ variant = "left" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center font-s-body text-s-fg">
       <HeroSplit key={variant} align={variant as "left" | "center" | "reverse"} />
     </div>
   )

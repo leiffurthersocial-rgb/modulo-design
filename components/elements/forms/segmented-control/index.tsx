@@ -62,7 +62,7 @@ export function SegmentedControl({
 
 export default function Demo({ variant = "two" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       {variant === "two" && <SegmentedControl label="View" options={["List", "Board"]} />}
       {variant === "four" && (
         <SegmentedControl

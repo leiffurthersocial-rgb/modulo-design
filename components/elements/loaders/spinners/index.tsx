@@ -69,7 +69,7 @@ export function Spinner({
 export default function Demo({ variant = "all" }: { variant?: string }) {
   const kinds = ["ring", "dots", "bars", "orbit"] as const
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       {variant === "all" ? (
         <ul className="grid grid-cols-2 gap-6 sm:grid-cols-4">
           {kinds.map((k) => (

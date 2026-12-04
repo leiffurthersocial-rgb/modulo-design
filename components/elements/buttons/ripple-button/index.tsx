@@ -72,7 +72,7 @@ export function RippleButton({
 export default function Demo({ variant = "primary" }: { variant?: string }) {
   const [count, setCount] = useState(0)
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       <div className="grid justify-items-center gap-4">
         <RippleButton
           tone={variant as "primary" | "secondary" | "icon"}

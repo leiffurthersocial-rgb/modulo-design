@@ -139,8 +139,8 @@ export default function Demo({ variant = "expanded" }: { variant?: string }) {
   return (
     <div className="flex h-full min-h-[26rem] bg-s-bg-alt font-s-body text-s-fg">
       <Sidebar key={variant} collapsed={variant === "collapsed"} />
-      <div className="flex-1 p-8" aria-hidden="true">
-        <div className="h-8 w-48 rounded-s bg-s-surface-2" />
+      <div className="min-w-0 flex-1 p-8" aria-hidden="true">
+        <div className="h-8 w-2/3 max-w-48 rounded-s bg-s-surface-2" />
         <div className="mt-6 grid grid-cols-2 gap-4">
           <div className="h-28 rounded-s-lg bg-s-surface s-line" />
           <div className="h-28 rounded-s-lg bg-s-surface s-line" />

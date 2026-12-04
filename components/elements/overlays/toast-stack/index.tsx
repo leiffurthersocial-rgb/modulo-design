@@ -135,7 +135,7 @@ export default function Demo({ variant = "stacked" }: { variant?: string }) {
     setToasts((ts) => [...ts, { ...s, id }].slice(variant === "single" ? -1 : -5))
   }
   return (
-    <div className="grid min-h-full place-items-center p-10 pb-40 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 pb-40 font-s-body text-s-fg">
       <div className="grid justify-items-center gap-3 text-center">
         <button type="button" onClick={push} className="s-btn s-btn-primary">
           Show a toast

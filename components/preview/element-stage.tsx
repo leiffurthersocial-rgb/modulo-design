@@ -38,7 +38,7 @@ export function ElementStage({ slug, variants }: { slug: string; variants: strin
   const { default: Demo } = use(load(slug))
   return (
     // A single auto grid row stretches, so demos using `min-h-full` fill the frame.
-    <div className="grid min-h-dvh">
+    <div className="grid min-h-dvh grid-cols-[minmax(0,1fr)]">
       <Demo variant={variant} />
     </div>
   )

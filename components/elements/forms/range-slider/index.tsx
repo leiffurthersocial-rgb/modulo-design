@@ -89,7 +89,7 @@ export function RangeSlider({
 
 export default function Demo({ variant = "bubble" }: { variant?: string }) {
   return (
-    <div className="grid min-h-full place-items-center p-10 font-s-body text-s-fg">
+    <div className="grid min-h-full grid-cols-[minmax(0,1fr)] place-items-center p-10 font-s-body text-s-fg">
       <div className="grid w-full max-w-sm gap-10 pt-6">
         {variant === "bubble" && (
           <RangeSlider label="Brightness" defaultValue={64} format={(v) => `${v}%`} />
