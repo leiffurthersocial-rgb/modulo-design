@@ -1,0 +1,74 @@
+/* Dark tech / Dev-tool — midnight canvas, glow borders, monospace accents. */
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
+
+[data-style="dark-tech"] {
+  --s-scheme: dark;
+
+  /* color */
+  --s-bg: #0a0b0f;
+  --s-bg-alt: #0f1117;
+  --s-surface: #12141b;
+  --s-surface-2: #181b24;
+  --s-fg: #e7e9ee;
+  --s-fg-muted: #9aa1b2;
+  --s-border: #262a36;
+  --s-accent: #8b7bff;
+  --s-accent-fg: #0a0b0f;
+  --s-accent-2: #3ee8c5;
+  --s-ring: #a99dff;
+
+  /* type */
+  --s-font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --s-font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --s-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --s-display-weight: 600;
+  --s-display-tracking: -0.04em;
+  --s-display-leading: 1.02;
+  --s-display-transform: none;
+  --s-body-leading: 1.6;
+  --s-eyebrow-tracking: 0.1em;
+
+  /* radius */
+  --s-radius-sm: 6px;
+  --s-radius: 10px;
+  --s-radius-lg: 14px;
+  --s-radius-btn: 8px;
+  --s-border-width: 1px;
+
+  /* shadow */
+  --s-shadow-sm: 0 0 0 1px #ffffff0a;
+  --s-shadow: 0 0 0 1px #ffffff0a, 0 8px 24px #00000066;
+  --s-shadow-lg: 0 0 0 1px #8b7bff33, 0 0 48px #8b7bff26;
+  --s-shadow-press: 0 0 0 1px #ffffff14;
+
+  /* space */
+  --s-space: 0.25rem;
+  --s-section-y: clamp(4rem, 10vw, 8rem);
+  --s-container: 72rem;
+  --s-gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* motion */
+  --s-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --s-duration: 180ms;
+  --s-duration-slow: 500ms;
+  --s-distance: 12px;
+  --s-press-transform: scale(0.98);
+
+  /* effect */
+  --s-page-bg:
+    radial-gradient(50% 40% at 50% 0%, #8b7bff2e 0%, #8b7bff00 100%),
+    radial-gradient(30% 30% at 85% 15%, #3ee8c51a 0%, #3ee8c500 100%);
+  --s-backdrop: none;
+}
+
+/* rules */
+[data-style="dark-tech"] .s-btn-primary {
+  background: linear-gradient(180deg, #a99dff, #7a68ff);
+  box-shadow:
+    0 0 0 1px #ffffff26 inset,
+    0 0 24px #8b7bff59;
+}
+[data-style="dark-tech"] .s-eyebrow {
+  color: var(--s-accent-2);
+}

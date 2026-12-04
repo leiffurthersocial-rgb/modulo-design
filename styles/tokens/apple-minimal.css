@@ -1,0 +1,69 @@
+/* Apple-inspired minimal — huge type, product-first, generous whitespace. */
+@import "@fontsource-variable/inter/opsz.css";
+
+[data-style="apple-minimal"] {
+  --s-scheme: light;
+
+  /* color */
+  --s-bg: #ffffff;
+  --s-bg-alt: #f5f5f7;
+  --s-surface: #f5f5f7;
+  --s-surface-2: #ffffff;
+  --s-fg: #1d1d1f;
+  --s-fg-muted: #6e6e73;
+  --s-border: #d2d2d7;
+  --s-accent: #0066cc;
+  --s-accent-fg: #ffffff;
+  --s-accent-2: #b64400;
+  --s-ring: #0071e3;
+
+  /* type */
+  --s-font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --s-font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --s-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --s-display-weight: 650;
+  --s-display-tracking: -0.035em;
+  --s-display-leading: 1.02;
+  --s-display-transform: none;
+  --s-body-leading: 1.5;
+  --s-eyebrow-tracking: 0.02em;
+
+  /* radius */
+  --s-radius-sm: 10px;
+  --s-radius: 18px;
+  --s-radius-lg: 28px;
+  --s-radius-btn: 999px;
+  --s-border-width: 0px;
+
+  /* shadow */
+  --s-shadow-sm: none;
+  --s-shadow: none;
+  --s-shadow-lg: 0 30px 60px #0000001a;
+  --s-shadow-press: none;
+
+  /* space */
+  --s-space: 0.25rem;
+  --s-section-y: clamp(5rem, 14vw, 11rem);
+  --s-container: 68rem;
+  --s-gutter: clamp(1.25rem, 5vw, 3rem);
+
+  /* motion */
+  --s-ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --s-duration: 240ms;
+  --s-duration-slow: 900ms;
+  --s-distance: 24px;
+  --s-press-transform: scale(0.96);
+
+  /* effect */
+  --s-page-bg: none;
+  --s-backdrop: none;
+}
+
+/* rules */
+[data-style="apple-minimal"] .s-eyebrow {
+  font-family: var(--s-font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: none;
+  color: var(--s-accent-2);
+}

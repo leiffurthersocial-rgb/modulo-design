@@ -1,0 +1,84 @@
+/* Editorial / Magazine — serif display, columns, rules and pull quotes. */
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
+
+[data-style="editorial"] {
+  --s-scheme: light;
+
+  /* color */
+  --s-bg: #f6f1e7;
+  --s-bg-alt: #ede5d4;
+  --s-surface: #fbf8f2;
+  --s-surface-2: #e9e1d0;
+  --s-fg: #1b1a17;
+  --s-fg-muted: #5a5449;
+  --s-border: #1b1a17;
+  --s-accent: #a8321c;
+  --s-accent-fg: #ffffff;
+  --s-accent-2: #1f4e5f;
+  --s-ring: #a8321c;
+
+  /* type */
+  --s-font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --s-font-body: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --s-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --s-display-weight: 560;
+  --s-display-tracking: -0.02em;
+  --s-display-leading: 1;
+  --s-display-transform: none;
+  --s-body-leading: 1.65;
+  --s-eyebrow-tracking: 0.04em;
+
+  /* radius */
+  --s-radius-sm: 0px;
+  --s-radius: 0px;
+  --s-radius-lg: 0px;
+  --s-radius-btn: 0px;
+  --s-border-width: 1px;
+
+  /* shadow */
+  --s-shadow-sm: none;
+  --s-shadow: none;
+  --s-shadow-lg: none;
+  --s-shadow-press: none;
+
+  /* space */
+  --s-space: 0.25rem;
+  --s-section-y: clamp(4rem, 9vw, 7rem);
+  --s-container: 76rem;
+  --s-gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* motion */
+  --s-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --s-duration: 200ms;
+  --s-duration-slow: 700ms;
+  --s-distance: 10px;
+  --s-press-transform: none;
+
+  /* effect */
+  --s-page-bg: none;
+  --s-backdrop: none;
+}
+
+/* rules */
+[data-style="editorial"] .s-display {
+  font-variation-settings: "opsz" 144;
+}
+[data-style="editorial"] .s-eyebrow {
+  font-family: var(--s-font-body);
+  font-style: italic;
+  font-size: 0.9375rem;
+  text-transform: none;
+  color: var(--s-accent);
+}
+[data-style="editorial"] .s-surface {
+  border-width: 1px 0 0;
+  background: transparent;
+}
+[data-style="editorial"] .s-btn {
+  font-family: var(--s-font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-color: var(--s-fg);
+}

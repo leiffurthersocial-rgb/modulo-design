@@ -1,0 +1,72 @@
+/* Swiss / International — grid, neo-grotesk, asymmetry, a single red. */
+@import "@fontsource-variable/inter-tight/wght.css";
+
+[data-style="swiss"] {
+  --s-scheme: light;
+
+  /* color */
+  --s-bg: #ffffff;
+  --s-bg-alt: #f2f2f2;
+  --s-surface: #ffffff;
+  --s-surface-2: #f2f2f2;
+  --s-fg: #111111;
+  --s-fg-muted: #555555;
+  --s-border: #111111;
+  --s-accent: #d4000e;
+  --s-accent-fg: #ffffff;
+  --s-accent-2: #111111;
+  --s-ring: #d4000e;
+
+  /* type */
+  --s-font-display: "Inter Tight Variable", "Helvetica Neue", Arial, sans-serif;
+  --s-font-body: "Inter Tight Variable", "Helvetica Neue", Arial, sans-serif;
+  --s-font-mono: "Inter Tight Variable", "Helvetica Neue", Arial, sans-serif;
+  --s-display-weight: 700;
+  --s-display-tracking: -0.045em;
+  --s-display-leading: 0.92;
+  --s-display-transform: none;
+  --s-body-leading: 1.45;
+  --s-eyebrow-tracking: 0;
+
+  /* radius */
+  --s-radius-sm: 0px;
+  --s-radius: 0px;
+  --s-radius-lg: 0px;
+  --s-radius-btn: 0px;
+  --s-border-width: 1px;
+
+  /* shadow */
+  --s-shadow-sm: none;
+  --s-shadow: none;
+  --s-shadow-lg: none;
+  --s-shadow-press: none;
+
+  /* space */
+  --s-space: 0.25rem;
+  --s-section-y: clamp(4rem, 9vw, 7rem);
+  --s-container: 80rem;
+  --s-gutter: clamp(1rem, 3vw, 2rem);
+
+  /* motion */
+  --s-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --s-duration: 160ms;
+  --s-duration-slow: 400ms;
+  --s-distance: 0px;
+  --s-press-transform: none;
+
+  /* effect */
+  --s-page-bg: none;
+  --s-backdrop: none;
+}
+
+/* rules */
+[data-style="swiss"] .s-eyebrow {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: none;
+  color: var(--s-accent);
+}
+[data-style="swiss"] .s-btn:active {
+  background: var(--s-fg);
+  color: var(--s-bg);
+}

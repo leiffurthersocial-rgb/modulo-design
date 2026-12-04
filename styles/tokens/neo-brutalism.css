@@ -1,0 +1,76 @@
+/* Neo-brutalism — thick black borders, offset shadows, saturated colour. */
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource/archivo-black/latin-400.css";
+
+[data-style="neo-brutalism"] {
+  --s-scheme: light;
+
+  /* color */
+  --s-bg: #fffbe6;
+  --s-bg-alt: #ffd23f;
+  --s-surface: #ffffff;
+  --s-surface-2: #a6f0ff;
+  --s-fg: #111111;
+  --s-fg-muted: #3d3d3d;
+  --s-border: #111111;
+  --s-accent: #f84595;
+  --s-accent-fg: #111111;
+  --s-accent-2: #ffd23f;
+  --s-ring: #111111;
+
+  /* type */
+  --s-font-display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --s-font-body: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --s-font-mono: "Space Grotesk Variable", ui-monospace, monospace;
+  --s-display-weight: 400;
+  --s-display-tracking: -0.01em;
+  --s-display-leading: 0.98;
+  --s-display-transform: uppercase;
+  --s-body-leading: 1.5;
+  --s-eyebrow-tracking: 0.08em;
+
+  /* radius */
+  --s-radius-sm: 4px;
+  --s-radius: 8px;
+  --s-radius-lg: 12px;
+  --s-radius-btn: 8px;
+  --s-border-width: 3px;
+
+  /* shadow */
+  --s-shadow-sm: 3px 3px 0 0 #111111;
+  --s-shadow: 5px 5px 0 0 #111111;
+  --s-shadow-lg: 8px 8px 0 0 #111111;
+  --s-shadow-press: 0 0 0 0 #111111;
+
+  /* space */
+  --s-space: 0.25rem;
+  --s-section-y: clamp(4rem, 9vw, 7rem);
+  --s-container: 74rem;
+  --s-gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* motion */
+  --s-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --s-duration: 140ms;
+  --s-duration-slow: 360ms;
+  --s-distance: 12px;
+  --s-press-transform: translate(3px, 3px);
+
+  /* effect */
+  --s-page-bg: none;
+  --s-backdrop: none;
+}
+
+/* rules */
+[data-style="neo-brutalism"] .s-btn {
+  border-color: var(--s-border);
+  font-weight: 700;
+  box-shadow: var(--s-shadow-sm);
+}
+[data-style="neo-brutalism"] .s-eyebrow {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid var(--s-border);
+  background: var(--s-accent-2);
+  color: var(--s-fg);
+  font-weight: 700;
+}

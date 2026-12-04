@@ -1,0 +1,50 @@
+<!-- Magnetic button — plain HTML/CSS/JS. Uses Modulo style tokens with fallbacks. -->
+<button class="magnetic" type="button">Get early access <span aria-hidden="true">→</span></button>
+
+<style>
+  .magnetic {
+    --x: 0px;
+    --y: 0px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    border: 0;
+    border-radius: var(--s-radius-btn, 999px);
+    background: var(--s-accent, #0066cc);
+    color: var(--s-accent-fg, #fff);
+    font: 600 1rem/1 var(--s-font-body, system-ui);
+    cursor: pointer;
+    touch-action: manipulation;
+    transform: translate(var(--x), var(--y));
+    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .magnetic:active {
+    transform: translate(var(--x), var(--y)) scale(0.95);
+  }
+  .magnetic:focus-visible {
+    outline: 2px solid var(--s-ring, #0071e3);
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .magnetic {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector(".magnetic")
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+  btn.addEventListener("pointermove", (e) => {
+    if (reduce || e.pointerType !== "mouse") return
+    const r = btn.getBoundingClientRect()
+    btn.style.setProperty("--x", `${(e.clientX - r.left - r.width / 2) * 0.35}px`)
+    btn.style.setProperty("--y", `${(e.clientY - r.top - r.height / 2) * 0.35}px`)
+  })
+  btn.addEventListener("pointerleave", () => {
+    btn.style.setProperty("--x", "0px")
+    btn.style.setProperty("--y", "0px")
+  })
+</script>

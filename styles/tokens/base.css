@@ -1,0 +1,202 @@
+/*
+ * Modulo style-token contract.
+ *
+ * Every style file (`styles/tokens/<slug>.css`) sets the same `--s-*` custom
+ * properties under `[data-style="<slug>"]`. Anything rendered inside an element
+ * with `data-style` — the Lumen sample site, elements, mini previews — reads only
+ * these variables, so swapping the attribute swaps the whole skin at runtime.
+ *
+ * Colour tokens must be hex (#rgb, #rrggbb or #rrggbbaa): `npm run check:tokens`
+ * parses them to verify WCAG contrast for every style.
+ *
+ * `--s-scheme` (light | dark) drives native form controls and scrollbars.
+ *
+ * Groups: color · type · radius · shadow · space · motion · effect
+ */
+
+:root {
+  /* color */
+  --s-scheme: light;
+  --s-bg: #ffffff;
+  --s-bg-alt: #f4f4f5;
+  --s-surface: #ffffff;
+  --s-surface-2: #f4f4f5;
+  --s-fg: #18181b;
+  --s-fg-muted: #52525b;
+  --s-border: #d4d4d8;
+  --s-accent: #2563eb;
+  --s-accent-fg: #ffffff;
+  --s-accent-2: #db2777;
+  --s-ring: #2563eb;
+
+  /* type */
+  --s-font-display: ui-sans-serif, system-ui, sans-serif;
+  --s-font-body: ui-sans-serif, system-ui, sans-serif;
+  --s-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --s-display-weight: 700;
+  --s-display-tracking: -0.02em;
+  --s-display-leading: 1.05;
+  --s-display-transform: none;
+  --s-body-leading: 1.6;
+  --s-eyebrow-tracking: 0.12em;
+
+  /* radius */
+  --s-radius-sm: 6px;
+  --s-radius: 10px;
+  --s-radius-lg: 16px;
+  --s-radius-btn: 10px;
+  --s-border-width: 1px;
+
+  /* shadow */
+  --s-shadow-sm: 0 1px 2px #0000000f;
+  --s-shadow: 0 4px 16px #00000014;
+  --s-shadow-lg: 0 24px 48px #0000001f;
+  --s-shadow-press: var(--s-shadow-sm);
+
+  /* space */
+  --s-space: 0.25rem;
+  --s-section-y: clamp(4rem, 10vw, 8rem);
+  --s-container: 72rem;
+  --s-gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* motion */
+  --s-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --s-duration: 200ms;
+  --s-duration-slow: 600ms;
+  --s-distance: 16px;
+  --s-press-transform: scale(0.97);
+
+  /* effect */
+  --s-page-bg: none;
+  --s-backdrop: none;
+}
+
+/* A styled scope paints its own canvas so it reads correctly inside Modulo's chrome. */
+[data-style] {
+  color-scheme: var(--s-scheme);
+  background-color: var(--s-bg);
+  background-image: var(--s-page-bg);
+  color: var(--s-fg);
+  font-family: var(--s-font-body);
+  line-height: var(--s-body-leading);
+}
+
+/* Doubled attribute selector out-specifies every `[data-style="…"]` block. */
+@media (prefers-reduced-motion: reduce) {
+  [data-style][data-style] {
+    --s-duration: 0ms;
+    --s-duration-slow: 0ms;
+    --s-distance: 0px;
+  }
+}
+
+/*
+ * Primitives shared by the sample site and elements. Styles customise them in
+ * their own file ("rules" layer) only where tokens are not enough.
+ */
+@layer components {
+  .s-display {
+    font-family: var(--s-font-display);
+    font-weight: var(--s-display-weight);
+    letter-spacing: var(--s-display-tracking);
+    line-height: var(--s-display-leading);
+    text-transform: var(--s-display-transform);
+    text-wrap: balance;
+  }
+
+  .s-eyebrow {
+    font-family: var(--s-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: var(--s-eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--s-fg-muted);
+  }
+
+  .s-muted {
+    color: var(--s-fg-muted);
+  }
+
+  .s-surface {
+    background: var(--s-surface);
+    border: var(--s-border-width) solid var(--s-border);
+    border-radius: var(--s-radius-lg);
+    box-shadow: var(--s-shadow);
+    -webkit-backdrop-filter: var(--s-backdrop);
+    backdrop-filter: var(--s-backdrop);
+  }
+
+  .s-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border: var(--s-border-width) solid transparent;
+    border-radius: var(--s-radius-btn);
+    font-family: var(--s-font-body);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+      transform var(--s-duration) var(--s-ease),
+      box-shadow var(--s-duration) var(--s-ease),
+      background-color var(--s-duration) var(--s-ease),
+      color var(--s-duration) var(--s-ease);
+  }
+  .s-btn:active {
+    transform: var(--s-press-transform);
+    box-shadow: var(--s-shadow-press);
+  }
+  .s-btn:focus-visible {
+    outline: 2px solid var(--s-ring);
+    outline-offset: 3px;
+  }
+
+  .s-btn-primary {
+    background: var(--s-accent);
+    color: var(--s-accent-fg);
+    box-shadow: var(--s-shadow-sm);
+  }
+
+  .s-btn-secondary {
+    background: var(--s-surface);
+    color: var(--s-fg);
+    border-color: var(--s-border);
+  }
+
+  .s-btn-ghost {
+    background: transparent;
+    color: var(--s-fg);
+  }
+
+  .s-link {
+    color: var(--s-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Miniatures: shrink primitives that have touch-sized minimums. */
+@layer components {
+  .s-mini .s-mini-btn {
+    min-height: 0;
+    height: 2.2em;
+    padding: 0 0.9em;
+    font-size: 0.75em;
+    border-width: min(var(--s-border-width), 2px);
+  }
+  .s-mini .s-surface,
+  .s-mini .s-btn {
+    transition:
+      background-color 500ms var(--s-ease),
+      color 500ms var(--s-ease),
+      border-radius 500ms var(--s-ease),
+      box-shadow 500ms var(--s-ease);
+  }
+}

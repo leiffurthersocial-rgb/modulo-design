@@ -1,0 +1,66 @@
+<!-- Toggle switch — plain HTML/CSS/JS. Real role="switch", 44px hit area. -->
+<button class="switch" type="button" role="switch" aria-checked="false" id="digest">
+  <span class="switch-thumb" aria-hidden="true"></span>
+</button>
+<label for="digest">Weekly digest</label>
+
+<style>
+  .switch {
+    position: relative;
+    width: 4.25rem;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    vertical-align: middle;
+  }
+  .switch::before {
+    content: "";
+    position: absolute;
+    inset: 6px 0;
+    border-radius: 999px;
+    border: max(1px, var(--s-border-width, 1px)) solid var(--s-border, #d4d4d8);
+    background: var(--s-surface-2, #f4f4f5);
+    transition: background-color var(--s-duration, 200ms);
+  }
+  .switch[aria-checked="true"]::before {
+    background: var(--s-accent, #2563eb);
+  }
+  .switch-thumb {
+    position: absolute;
+    top: 10px;
+    left: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--s-surface, #fff);
+    box-shadow: var(--s-shadow-sm, 0 1px 2px #0002);
+    transition: transform var(--s-duration, 200ms) cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .switch[aria-checked="true"] .switch-thumb {
+    transform: translateX(1.75rem);
+  }
+  .switch:focus-visible {
+    outline: 2px solid var(--s-ring, #2563eb);
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .switch::before,
+    .switch-thumb {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document
+    .querySelectorAll(".switch")
+    .forEach((el) =>
+      el.addEventListener("click", () =>
+        el.setAttribute("aria-checked", String(el.getAttribute("aria-checked") !== "true")),
+      ),
+    )
+</script>

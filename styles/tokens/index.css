@@ -1,0 +1,13 @@
+/*
+ * All style token sets. `@font-face` rules are cheap to declare: a style's fonts
+ * only download once something with that `data-style` actually renders text.
+ *
+ * Adding a style: create `<slug>.css`, import it here, add a registry entry.
+ */
+@import "./base.css";
+@import "./apple-minimal.css";
+@import "./swiss.css";
+@import "./neo-brutalism.css";
+@import "./glassmorphism.css";
+@import "./editorial.css";
+@import "./dark-tech.css";

@@ -1,0 +1,64 @@
+<!-- Marquee — plain HTML/CSS. Transform-only loop; static with reduced motion. -->
+<div class="marquee" role="region" aria-label="Lumen values" tabindex="0">
+  <ul>
+    <li>Light</li>
+    <li>Calm</li>
+    <li>Precise</li>
+    <li>Warm</li>
+    <li>Quiet</li>
+    <li>Bright</li>
+  </ul>
+  <ul aria-hidden="true">
+    <li>Light</li>
+    <li>Calm</li>
+    <li>Precise</li>
+    <li>Warm</li>
+    <li>Quiet</li>
+    <li>Bright</li>
+  </ul>
+</div>
+
+<style>
+  .marquee {
+    --gap: clamp(1.5rem, 4vw, 3rem);
+    display: flex;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee ul {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--gap);
+    padding: 0 var(--gap) 0 0;
+    margin: 0;
+    list-style: none;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee li {
+    font: var(--s-display-weight, 700) clamp(2rem, 6vw, 4rem) / 1 var(--s-font-display, system-ui);
+    color: var(--s-fg, #111);
+    white-space: nowrap;
+  }
+  .marquee:hover ul,
+  .marquee:focus-within ul,
+  .marquee:focus ul {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      mask-image: none;
+    }
+    .marquee ul {
+      animation: none;
+      flex-wrap: wrap;
+    }
+    .marquee ul[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

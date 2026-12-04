@@ -1,0 +1,73 @@
+/* Glassmorphism — frosted translucent panels over vivid colour fields. */
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+
+[data-style="glassmorphism"] {
+  --s-scheme: dark;
+
+  /* color */
+  --s-bg: #140c33;
+  --s-bg-alt: #1e1450;
+  --s-surface: #ffffff1f;
+  --s-surface-2: #ffffff14;
+  --s-fg: #ffffff;
+  --s-fg-muted: #d9d4f5;
+  --s-border: #ffffff3d;
+  --s-accent: #7cf0ff;
+  --s-accent-fg: #0b0620;
+  --s-accent-2: #ff7ad9;
+  --s-ring: #7cf0ff;
+
+  /* type */
+  --s-font-display: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --s-font-body: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --s-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --s-display-weight: 700;
+  --s-display-tracking: -0.03em;
+  --s-display-leading: 1.04;
+  --s-display-transform: none;
+  --s-body-leading: 1.6;
+  --s-eyebrow-tracking: 0.14em;
+
+  /* radius */
+  --s-radius-sm: 12px;
+  --s-radius: 20px;
+  --s-radius-lg: 28px;
+  --s-radius-btn: 999px;
+  --s-border-width: 1px;
+
+  /* shadow */
+  --s-shadow-sm: 0 2px 8px #0000002e;
+  --s-shadow: 0 8px 32px #00000040, inset 0 1px 0 #ffffff40;
+  --s-shadow-lg: 0 24px 64px #00000059, inset 0 1px 0 #ffffff4d;
+  --s-shadow-press: 0 1px 4px #00000040;
+
+  /* space */
+  --s-space: 0.25rem;
+  --s-section-y: clamp(4rem, 10vw, 8rem);
+  --s-container: 72rem;
+  --s-gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* motion */
+  --s-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --s-duration: 260ms;
+  --s-duration-slow: 700ms;
+  --s-distance: 20px;
+  --s-press-transform: scale(0.97);
+
+  /* effect */
+  --s-page-bg:
+    radial-gradient(60% 50% at 15% 10%, #ff5bd1 0%, #ff5bd100 70%),
+    radial-gradient(55% 45% at 85% 20%, #3fd8ff 0%, #3fd8ff00 70%),
+    radial-gradient(70% 60% at 50% 100%, #6b3bff 0%, #6b3bff00 75%);
+  --s-backdrop: blur(24px) saturate(160%);
+}
+
+/* rules */
+[data-style="glassmorphism"] .s-btn-secondary {
+  background: var(--s-surface);
+  -webkit-backdrop-filter: var(--s-backdrop);
+  backdrop-filter: var(--s-backdrop);
+}
+[data-style="glassmorphism"] .s-eyebrow {
+  color: var(--s-accent);
+}
