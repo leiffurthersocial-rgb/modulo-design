@@ -69,6 +69,7 @@
   /* effect */
   --s-page-bg: none;
   --s-backdrop: none;
+  --s-hero-bg: none;
 }
 
 /* A styled scope paints its own canvas so it reads correctly inside Modulo's chrome. */

@@ -57,6 +57,7 @@
   /* effect */
   --s-page-bg: none;
   --s-backdrop: none;
+  --s-hero-bg: none;
 }
 
 /* rules */
@@ -69,4 +70,14 @@
 [data-style="swiss"] .s-btn:active {
   background: var(--s-fg);
   color: var(--s-bg);
+}
+[data-style="swiss"] .l-section + .l-section {
+  border-top: 1px solid var(--s-fg);
+}
+[data-style="swiss"] .l-hero-title {
+  color: var(--s-fg);
+}
+[data-style="swiss"] .l-hero-title em {
+  font-style: normal;
+  color: var(--s-accent);
 }

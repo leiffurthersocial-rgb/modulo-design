@@ -57,6 +57,7 @@
   /* effect */
   --s-page-bg: none;
   --s-backdrop: none;
+  --s-hero-bg: radial-gradient(60% 50% at 50% 100%, #0066cc0d 0%, #0066cc00 70%);
 }
 
 /* rules */
@@ -66,4 +67,8 @@
   font-size: 0.875rem;
   text-transform: none;
   color: var(--s-accent-2);
+}
+[data-style="apple-minimal"] .l-hero-title em {
+  font-style: normal;
+  color: var(--s-fg-muted);
 }

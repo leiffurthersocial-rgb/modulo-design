@@ -1,45 +1,72 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
+import { usePathname, useRouter } from "next/navigation"
 import { isTypingTarget } from "@/lib/hotkeys"
 import {
   FORWARDED_KEYS,
   isModuloMessage,
+  isSitePage,
   type ParentToPreview,
   type PreviewToParent,
 } from "@/lib/preview-protocol"
-import { readyStyles } from "@/lib/registry/styles"
+import { applyStyle } from "@/lib/style-rules"
 
-const known = new Set(readyStyles.map((s) => s.slug))
+function post(msg: PreviewToParent) {
+  if (window.parent !== window) window.parent.postMessage(msg, window.location.origin)
+}
 
 /**
- * Lives inside every preview iframe. Receives style changes from Modulo and
- * forwards shortcuts + horizontal swipes back out, because events inside an
- * iframe never reach the parent document.
+ * Lives inside every preview iframe. Receives style/page changes from Modulo and
+ * forwards shortcuts, swipes and navigations back out — events inside an iframe
+ * never reach the parent document.
  */
 export function PreviewBridge() {
+  const router = useRouter()
+  const pathname = usePathname()
+  const first = useRef(true)
+
+  // Report in-frame navigations (after the first render, which is "ready").
   useEffect(() => {
-    const framed = window.parent !== window
-    const post = (msg: PreviewToParent) => {
-      if (framed) window.parent.postMessage(msg, window.location.origin)
+    if (first.current) {
+      first.current = false
+      return
     }
+    post({ source: "modulo", type: "navigated", path: pathname })
+  }, [pathname])
+
+  useEffect(() => {
+    const root = document.documentElement
+    let morphTimer = 0
 
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || !isModuloMessage<ParentToPreview>(e.data)) return
-      if (e.data.type === "set-style" && known.has(e.data.style)) {
-        document.documentElement.dataset.style = e.data.style
+      const msg = e.data
+      if (msg.type === "set-style" && msg.style !== root.dataset.style) {
+        if (msg.morph && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.dataset.morph = ""
+          window.clearTimeout(morphTimer)
+          morphTimer = window.setTimeout(() => delete root.dataset.morph, 700)
+        }
+        applyStyle(root, msg.style)
+      } else if (msg.type === "navigate" && isSitePage(msg.page)) {
+        const target = `/preview/site/${msg.page}`
+        if (window.location.pathname !== target) {
+          router.push(`${target}?style=${root.dataset.style ?? ""}`, { scroll: true })
+        }
       }
     }
 
     const onKey = (e: KeyboardEvent) => {
-      if (!framed || isTypingTarget(e.target)) return
+      if (window.parent === window || isTypingTarget(e.target)) return
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
       const meta = e.metaKey || e.ctrlKey
       if (meta && key === "k") {
         e.preventDefault()
-        post({ source: "modulo", type: "key", key, meta: true })
+        post({ source: "modulo", type: "key", key, meta: true, shift: e.shiftKey })
       } else if (!meta && !e.altKey && FORWARDED_KEYS.includes(key)) {
-        post({ source: "modulo", type: "key", key, meta: false })
+        if (key === "ArrowLeft" || key === "ArrowRight") e.preventDefault()
+        post({ source: "modulo", type: "key", key, meta: false, shift: e.shiftKey })
       }
     }
 
@@ -56,6 +83,8 @@ export function PreviewBridge() {
       const dy = e.clientY - start.y
       const dt = e.timeStamp - start.t
       start = null
+      // Ignore swipes that began inside a horizontal scroller (e.g. a gallery).
+      if (e.target instanceof Element && e.target.closest("[data-swipe-ignore]")) return
       if (Math.abs(dx) > 70 && Math.abs(dy) < Math.abs(dx) * 0.5 && dt < 600) {
         post({ source: "modulo", type: "swipe", dir: dx < 0 ? 1 : -1 })
       }
@@ -67,15 +96,16 @@ export function PreviewBridge() {
     window.addEventListener("pointerdown", onDown, { passive: true })
     window.addEventListener("pointerup", onUp, { passive: true })
     window.addEventListener("pointercancel", onCancel, { passive: true })
-    post({ source: "modulo", type: "ready" })
+    post({ source: "modulo", type: "ready", path: window.location.pathname })
     return () => {
       window.removeEventListener("message", onMessage)
       window.removeEventListener("keydown", onKey)
       window.removeEventListener("pointerdown", onDown)
       window.removeEventListener("pointerup", onUp)
       window.removeEventListener("pointercancel", onCancel)
+      window.clearTimeout(morphTimer)
     }
-  }, [])
+  }, [router])
 
   return null
 }

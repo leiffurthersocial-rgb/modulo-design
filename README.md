@@ -69,15 +69,32 @@ time, so copied code is always the exact source of the preview.
 Definition of done: works with touch and keyboard · reduced-motion fallback · passes contrast ·
 real source in code-copy · no real brand names or assets.
 
+### The Lumen sample site
+
+`components/sample-site/` is one fictional brand ("Lumen", adaptive lighting) with a landing page and
+a product page, served in isolation at `/preview/site/<home|product>?style=<slug>`. It reads only
+style tokens plus the registry's structural `rules`, which a pre-paint script mirrors onto `<html>`
+as `data-hero`, `data-surface`, `data-eyebrow` and `data-density`. Generic CSS in `lumen.css` turns
+those into layout, so switching style never re-renders React.
+
+### Viewer & compare
+
+`components/viewer/StyleViewer` shows Lumen in one style, or two (side by side or wipe). Style
+changes are postMessages, so frames never reload. On `/styles/<slug>` the viewer lives in the
+`styles` layout, so the iframe survives navigation between styles. Scroll is synced section by
+section (`data-section` anchors) and in-frame navigation is mirrored to the other frame.
+
 ### Shareable state
 
 URLs carry state: `/elements/buttons/magnetic-button?style=dark-tech&variant=outline&viewport=tablet`,
-`/compare?a=swiss&b=glassmorphism`, `/elements?category=forms&touch=1`.
+`/styles/brutalism?compare=swiss&page=product&mode=wipe`, `/compare?a=swiss&b=glassmorphism`,
+`/elements?category=forms&touch=1`.
 
 ### Keyboard
 
-`⌘K` / `/` search · `←` `→` switch style · `C` compare · `F` fullscreen · `G` layout grid ·
-`Esc` close · `?` shortcuts.
+`⌘K` / `/` search · `←` `→` switch style · `⇧←` `⇧→` switch the compared style · `C` compare ·
+`F` fullscreen · `G` layout grid · `Esc` close compare / fullscreen · `?` shortcuts. Swipe left/right
+inside a viewer frame on touch devices.
 
 ## Branding rule
 

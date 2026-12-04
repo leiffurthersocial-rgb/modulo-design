@@ -13,6 +13,7 @@ const shortcuts: Array<{ keys: string[]; label: string }> = [
   { keys: ["⌘", "K"], label: "Search everything" },
   { keys: ["/"], label: "Search everything" },
   { keys: ["←", "→"], label: "Previous / next style (in viewers)" },
+  { keys: ["⇧", "← →"], label: "Change the compared style" },
   { keys: ["C"], label: "Compare mode" },
   { keys: ["F"], label: "Fullscreen / presentation" },
   { keys: ["G"], label: "Toggle layout grid" },

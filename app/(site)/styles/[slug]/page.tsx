@@ -1,13 +1,10 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { notFound } from "next/navigation"
-import { getStyle, styles, cycleStyle, readyStyles } from "@/lib/registry/styles"
+import { getStyle, styles, readyStyles } from "@/lib/registry/styles"
 import { getStyleTokens, highlightFile } from "@/lib/source"
 import { StyleMini } from "@/components/styles/style-mini"
 import { TokenView } from "@/components/styles/token-view"
-import { StyleKeys } from "@/components/styles/style-keys"
 import { StyleCard, PlannedStyleCard } from "@/components/cards/style-card"
-import { FavoriteButton } from "@/components/cards/favorite-button"
 import { CodeBlock } from "@/components/ui/code-block"
 import { Icon } from "@/components/ui/icons"
 
@@ -31,72 +28,20 @@ export default async function StylePage(props: PageProps<"/styles/[slug]">) {
   const tokens = ready ? await getStyleTokens(slug) : null
   const source = ready ? await highlightFile(`styles/tokens/${slug}.css`) : null
   const similar = style.similar.map(getStyle).filter((s) => s !== undefined)
-  const prev = ready ? cycleStyle(slug, -1) : null
-  const next = ready ? cycleStyle(slug, 1) : null
 
   return (
     <article>
-      {ready && <StyleKeys slug={slug} />}
-      <header className="m-container pt-8 md:pt-12">
-        <nav aria-label="Breadcrumb" className="m-meta flex items-center gap-2">
-          <Link href="/styles" className="hover:text-ink">
-            Styles
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{style.name}</span>
-        </nav>
-        <div className="mt-6 grid gap-6 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
-            <p className="m-meta">{style.era}</p>
-            <h1 className="mt-3 text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance">
-              {style.name}
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-pretty text-ink-2">{style.tagline}</p>
+      {!ready && (
+        <section aria-label="Preview" className="m-container mt-8">
+          <div className="overflow-hidden rounded-2xl border border-line">
+            <StyleMini slug={slug} className="aspect-[16/9] md:aspect-[21/9]" />
           </div>
-          <div className="flex flex-wrap items-center gap-2 md:col-span-4 md:justify-end">
-            <FavoriteButton id={`style:${slug}`} label={style.name} />
-            {ready && (
-              <Link href={`/compare?a=${slug}&b=${next}`} className="m-btn">
-                <Icon name="columns" size={16} /> Compare
-                <kbd className="m-kbd m-kbd-hint">C</kbd>
-              </Link>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <section aria-label="Live miniature" className="m-container mt-10">
-        <div className="overflow-hidden rounded-2xl border border-line">
-          <StyleMini slug={slug} className="aspect-[16/9] md:aspect-[21/9]" />
-        </div>
-        {ready && (
-          <div className="mt-3 flex items-center justify-between">
-            <Link
-              href={`/styles/${prev}`}
-              className="m-btn"
-              aria-label={`Previous style: ${getStyle(prev)?.name}`}
-            >
-              <Icon name="arrowLeft" size={16} />{" "}
-              <span className="hidden sm:inline">{getStyle(prev)?.name}</span>
-            </Link>
-            <span className="m-meta m-kbd-hint hidden md:inline">← → to switch styles</span>
-            <Link
-              href={`/styles/${next}`}
-              className="m-btn"
-              aria-label={`Next style: ${getStyle(next)?.name}`}
-            >
-              <span className="hidden sm:inline">{getStyle(next)?.name}</span>{" "}
-              <Icon name="arrowRight" size={16} />
-            </Link>
-          </div>
-        )}
-        {!ready && (
           <p className="mt-4 rounded-xl border border-dashed border-line-2 p-4 text-sm text-ink-2">
             This style is <strong className="text-ink">in the studio</strong>. Its token set is
             being built; the preview above uses the default tokens.
           </p>
-        )}
-      </section>
+        </section>
+      )}
 
       <div className="m-container mt-16 grid gap-12 lg:grid-cols-12">
         <section aria-labelledby="about" className="lg:col-span-7">

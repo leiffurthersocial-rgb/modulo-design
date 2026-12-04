@@ -60,6 +60,9 @@
     radial-gradient(55% 45% at 85% 20%, #3fd8ff 0%, #3fd8ff00 70%),
     radial-gradient(70% 60% at 50% 100%, #6b3bff 0%, #6b3bff00 75%);
   --s-backdrop: blur(24px) saturate(160%);
+  --s-hero-bg:
+    radial-gradient(35% 45% at 78% 40%, #ff7ad966 0%, #ff7ad900 70%),
+    radial-gradient(30% 40% at 20% 70%, #7cf0ff4d 0%, #7cf0ff00 70%);
 }
 
 /* rules */
@@ -70,4 +73,14 @@
 }
 [data-style="glassmorphism"] .s-eyebrow {
   color: var(--s-accent);
+}
+[data-style="glassmorphism"] .l-hero-title em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--s-accent), var(--s-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-style="glassmorphism"] .l-nav {
+  background: #140c3366;
 }

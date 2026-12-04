@@ -58,6 +58,7 @@
   /* effect */
   --s-page-bg: none;
   --s-backdrop: none;
+  --s-hero-bg: radial-gradient(#11111124 1.5px, transparent 1.5px) 0 0 / 22px 22px;
 }
 
 /* rules */
@@ -73,4 +74,14 @@
   background: var(--s-accent-2);
   color: var(--s-fg);
   font-weight: 700;
+}
+[data-style="neo-brutalism"] .l-band {
+  background: var(--s-accent-2);
+  border-block: var(--s-border-width) solid var(--s-border);
+}
+[data-style="neo-brutalism"] .l-hero-title em {
+  font-style: normal;
+  background: var(--s-accent);
+  padding: 0 0.15em;
+  box-shadow: var(--s-shadow-sm);
 }

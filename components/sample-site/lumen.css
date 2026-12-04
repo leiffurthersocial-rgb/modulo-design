@@ -1,0 +1,330 @@
+/*
+ * Lumen sample site — structure only. Colours, type, radii, shadows and motion
+ * come from style tokens (--s-*); layout variations come from the registry's
+ * rules, exposed on <html> as data-hero / data-surface / data-eyebrow / data-density.
+ * Nothing here names a specific style.
+ */
+
+:root {
+  --l-density: 1;
+  --l-gap: 1.5rem;
+}
+:root[data-density="airy"] {
+  --l-density: 1.15;
+  --l-gap: 2rem;
+}
+:root[data-density="dense"] {
+  --l-density: 0.72;
+  --l-gap: 1rem;
+}
+
+.l-page {
+  counter-reset: l-section;
+  overflow-x: clip;
+}
+
+.l-container {
+  width: 100%;
+  max-width: var(--s-container);
+  margin-inline: auto;
+  padding-inline: max(var(--s-gutter), env(safe-area-inset-left))
+    max(var(--s-gutter), env(safe-area-inset-right));
+}
+
+.l-section {
+  position: relative;
+  padding-block: calc(var(--s-section-y) * var(--l-density));
+  counter-increment: l-section;
+}
+
+.l-alt {
+  background: var(--s-bg-alt);
+}
+
+.l-h2 {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+/* Eyebrow voice ---------------------------------------------------------- */
+:root[data-eyebrow="number"] .l-section .l-eyebrow::before {
+  content: counter(l-section, decimal-leading-zero) "\2002";
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cards & surfaces -------------------------------------------------------- */
+.l-card {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  transition:
+    transform var(--s-duration) var(--s-ease),
+    box-shadow var(--s-duration) var(--s-ease),
+    border-color var(--s-duration) var(--s-ease);
+}
+@media (hover: hover) {
+  :root[data-surface="offset"] .l-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--s-shadow-lg);
+  }
+  :root[data-surface="elevated"] .l-card:hover,
+  :root[data-surface="glass"] .l-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--s-shadow-lg);
+  }
+  :root[data-surface="bordered"] .l-card:hover {
+    border-color: var(--s-accent);
+  }
+}
+
+.l-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--s-radius);
+  background: color-mix(in oklab, var(--s-accent) 14%, transparent);
+  color: var(--s-accent);
+}
+:root[data-surface="offset"] .l-icon {
+  border: 2px solid var(--s-border);
+  background: var(--s-accent);
+  color: var(--s-accent-fg);
+}
+
+/* Nav --------------------------------------------------------------------- */
+.l-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: var(--s-border-width) solid color-mix(in oklab, var(--s-border) 50%, transparent);
+  background: color-mix(in oklab, var(--s-bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+.l-nav-menu > summary {
+  list-style: none;
+}
+.l-nav-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hero -------------------------------------------------------------------- */
+.l-hero-wrap {
+  position: relative;
+  isolation: isolate;
+}
+.l-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--s-hero-bg);
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+.l-hero {
+  display: grid;
+  gap: calc(var(--l-gap) * 1.5);
+  align-items: center;
+}
+.l-hero-title {
+  font-size: clamp(2.75rem, 7vw, 5.75rem);
+}
+.l-hero-body {
+  max-width: 34rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+}
+.l-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.l-hero-visual {
+  position: relative;
+}
+.l-hero-art {
+  border-radius: var(--s-radius-lg);
+  background: var(--s-surface);
+  border: var(--s-border-width) solid var(--s-border);
+  box-shadow: var(--s-shadow);
+  -webkit-backdrop-filter: var(--s-backdrop);
+  backdrop-filter: var(--s-backdrop);
+  overflow: hidden;
+}
+
+/* Optional hero parts, revealed by rule. */
+.l-hero-meta,
+.l-hero-index,
+.l-hero-terminal,
+.l-hero-caption {
+  display: none;
+}
+
+/* centered */
+:root[data-hero="centered"] .l-hero {
+  justify-items: center;
+  text-align: center;
+}
+:root[data-hero="centered"] .l-hero-text {
+  display: grid;
+  justify-items: center;
+}
+:root[data-hero="centered"] .l-hero-title {
+  font-size: clamp(3rem, 9vw, 7.5rem);
+}
+:root[data-hero="centered"] .l-hero-actions {
+  justify-content: center;
+}
+:root[data-hero="centered"] .l-hero-visual {
+  width: min(100%, 44rem);
+}
+:root[data-hero="centered"] .l-hero-art {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* terminal */
+:root[data-hero="terminal"] .l-hero-terminal {
+  display: block;
+}
+:root[data-hero="terminal"] .l-hero-art {
+  display: none;
+}
+
+/* editorial */
+:root[data-hero="editorial"] .l-hero-meta {
+  display: flex;
+}
+:root[data-hero="editorial"] .l-hero-caption {
+  display: block;
+}
+:root[data-hero="editorial"] .l-hero-art {
+  border-radius: 0;
+}
+
+/* asymmetric */
+:root[data-hero="asymmetric"] .l-hero-index {
+  display: block;
+}
+:root[data-hero="asymmetric"] .l-hero-title {
+  font-size: clamp(3.25rem, 10.5vw, 9.5rem);
+}
+
+@media (min-width: 880px) {
+  :root[data-hero="split"] .l-hero,
+  :root[data-hero="terminal"] .l-hero {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  :root[data-hero="editorial"] .l-hero {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+  :root[data-hero="asymmetric"] .l-hero {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+  :root[data-hero="asymmetric"] .l-hero-text {
+    grid-column: 1 / span 9;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+  }
+  :root[data-hero="asymmetric"] .l-hero-visual {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+    margin-top: 55%;
+  }
+}
+
+/* Bento ------------------------------------------------------------------- */
+.l-bento {
+  display: grid;
+  gap: var(--l-gap);
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+@media (min-width: 700px) {
+  .l-bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .l-bento > :nth-child(1) {
+    grid-column: span 4;
+    grid-row: span 2;
+  }
+  .l-bento > :nth-child(2),
+  .l-bento > :nth-child(3) {
+    grid-column: span 2;
+  }
+  .l-bento > :nth-child(4),
+  .l-bento > :nth-child(5) {
+    grid-column: span 3;
+  }
+}
+
+/* FAQ --------------------------------------------------------------------- */
+.l-faq summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+}
+.l-faq summary::-webkit-details-marker {
+  display: none;
+}
+.l-faq .l-faq-plus {
+  transition: transform var(--s-duration) var(--s-ease);
+}
+.l-faq[open] .l-faq-plus {
+  transform: rotate(45deg);
+}
+.l-faq summary:focus-visible {
+  outline: 2px solid var(--s-ring);
+  outline-offset: 4px;
+}
+
+/* Product gallery ---------------------------------------------------------- */
+.l-gallery {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.l-gallery > * {
+  scroll-snap-align: center;
+}
+
+/* Scroll-driven reveal (progressive enhancement) --------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .l-reveal {
+      animation: l-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    :root[data-hero="centered"] .l-hero-visual {
+      animation: l-lift linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+@keyframes l-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--s-distance));
+  }
+}
+@keyframes l-lift {
+  from {
+    transform: scale(0.92) translateY(calc(var(--s-distance) * 2));
+  }
+}
+
+/* Morph: crossfade colours & shapes when a viewer swaps styles (home hero). */
+:root[data-morph],
+:root[data-morph] body,
+:root[data-morph] .l-page * {
+  transition:
+    background-color 450ms ease,
+    color 450ms ease,
+    border-color 450ms ease,
+    border-radius 450ms ease,
+    box-shadow 450ms ease !important;
+}

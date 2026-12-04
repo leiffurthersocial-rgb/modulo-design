@@ -58,6 +58,7 @@
   /* effect */
   --s-page-bg: none;
   --s-backdrop: none;
+  --s-hero-bg: none;
 }
 
 /* rules */
@@ -81,4 +82,17 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   border-color: var(--s-fg);
+}
+[data-style="editorial"] .l-hero-title em,
+[data-style="editorial"] .l-quote {
+  font-style: italic;
+  font-weight: 400;
+}
+[data-style="editorial"] .l-section + .l-section {
+  border-top: 1px solid var(--s-border);
+}
+[data-style="editorial"] .l-card {
+  border-width: 1px 0 0;
+  padding-inline: 0;
+  background: transparent;
 }

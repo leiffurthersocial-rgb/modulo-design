@@ -3,6 +3,8 @@
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { StyleMini } from "./style-mini"
+import { ScaledFrame } from "@/components/viewer/scaled-frame"
+import { isModuloMessage, type PreviewToParent } from "@/lib/preview-protocol"
 import { readyStyles } from "@/lib/registry/styles"
 import { cn } from "@/lib/cn"
 import { useReducedMotion } from "@/lib/use-media"
@@ -21,7 +23,28 @@ export function StyleMorph() {
   const reduced = useReducedMotion()
   const rootRef = useRef<HTMLDivElement>(null)
   const swipe = useRef<{ x: number; y: number } | null>(null)
+  const frameRef = useRef<HTMLIFrameElement>(null)
+  const [live, setLive] = useState(false)
+  const [src] = useState(() => `/preview/site/home?style=${readyStyles[0]!.slug}`)
   const current = readyStyles[i % readyStyles.length]!
+
+  // The real Lumen site, morphing (colours/radii crossfade) between styles.
+  useEffect(() => {
+    frameRef.current?.contentWindow?.postMessage(
+      { source: "modulo", type: "set-style", style: current.slug, morph: true },
+      window.location.origin,
+    )
+  }, [current.slug, live])
+
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || e.source !== frameRef.current?.contentWindow)
+        return
+      if (isModuloMessage<PreviewToParent>(e.data) && e.data.type === "ready") setLive(true)
+    }
+    window.addEventListener("message", onMessage)
+    return () => window.removeEventListener("message", onMessage)
+  }, [])
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVisible(!!e?.isIntersecting), {
@@ -66,7 +89,27 @@ export function StyleMorph() {
         }}
         style={{ touchAction: "pan-y pinch-zoom" }}
       >
-        <StyleMini slug={current.slug} className="aspect-[16/10]" />
+        <div className="relative aspect-[16/10]">
+          {/* Lightweight poster until the live site is ready. */}
+          <StyleMini
+            slug={current.slug}
+            className={`absolute inset-0 transition-opacity duration-500 ${live ? "opacity-0" : ""}`}
+          />
+          <div
+            aria-hidden="true"
+            inert
+            className={`absolute inset-0 transition-opacity duration-500 ${live ? "" : "opacity-0"}`}
+          >
+            <ScaledFrame
+              src={src}
+              title="Lumen sample site"
+              virtualWidth={1280}
+              interactive={false}
+              frameRef={frameRef}
+              onLoad={() => setLive(true)}
+            />
+          </div>
+        </div>
       </div>
 
       <div className="mt-3 flex items-center justify-between gap-3">

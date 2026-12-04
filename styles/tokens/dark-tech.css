@@ -60,6 +60,9 @@
     radial-gradient(50% 40% at 50% 0%, #8b7bff2e 0%, #8b7bff00 100%),
     radial-gradient(30% 30% at 85% 15%, #3ee8c51a 0%, #3ee8c500 100%);
   --s-backdrop: none;
+  --s-hero-bg:
+    linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 48px 48px;
 }
 
 /* rules */
@@ -71,4 +74,14 @@
 }
 [data-style="dark-tech"] .s-eyebrow {
   color: var(--s-accent-2);
+}
+[data-style="dark-tech"] .l-hero-title em {
+  font-style: normal;
+  background: linear-gradient(180deg, #ffffff, #9aa1b2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-style="dark-tech"] .l-card {
+  background: linear-gradient(180deg, var(--s-surface-2), var(--s-surface));
 }
