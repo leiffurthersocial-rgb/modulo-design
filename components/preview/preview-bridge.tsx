@@ -58,7 +58,9 @@ export function PreviewBridge() {
     }
 
     const onKey = (e: KeyboardEvent) => {
-      if (window.parent === window || isTypingTarget(e.target)) return
+      if (window.parent === window || e.defaultPrevented || isTypingTarget(e.target)) return
+      // Esc belongs to the demo while it has something open (dialog, popover, menu).
+      if (e.key === "Escape" && demoHasOpenLayer()) return
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
       const meta = e.metaKey || e.ctrlKey
       if (meta && key === "k") {
@@ -108,4 +110,13 @@ export function PreviewBridge() {
   }, [router])
 
   return null
+}
+
+function demoHasOpenLayer(): boolean {
+  if (document.querySelector("dialog[open], [aria-expanded='true'][aria-controls]")) return true
+  try {
+    return !!document.querySelector(":popover-open")
+  } catch {
+    return false
+  }
 }

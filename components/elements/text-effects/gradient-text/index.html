@@ -1,0 +1,29 @@
+<!-- Gradient text — plain HTML/CSS. Drifts slowly unless the user prefers reduced motion. -->
+<h2 class="headline">Design that <span class="gradient-text">feels alive</span>.</h2>
+
+<style>
+  .gradient-text {
+    color: var(--s-accent, #2563eb); /* fallback */
+    background: linear-gradient(
+      90deg,
+      var(--s-accent, #2563eb),
+      color-mix(in oklab, var(--s-accent-2, #db2777) 55%, var(--s-fg, #18181b)),
+      var(--s-accent, #2563eb)
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: drift 6s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    to {
+      background-position: 100% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gradient-text {
+      animation: none;
+    }
+  }
+</style>

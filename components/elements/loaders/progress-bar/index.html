@@ -1,0 +1,37 @@
+<!-- Progress bar — plain HTML/CSS. Fill uses transform: scaleX (no layout). Set --value 0–1. -->
+<div
+  class="progress"
+  role="progressbar"
+  aria-label="Uploading"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="64"
+  style="--value: 0.64"
+>
+  <span></span>
+</div>
+
+<style>
+  .progress {
+    position: relative;
+    height: 10px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--s-surface-2, #f4f4f5);
+  }
+  .progress > span {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--s-accent, #2563eb);
+    transform: scaleX(var(--value, 0));
+    transform-origin: left;
+    transition: transform 500ms var(--s-ease, ease);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > span {
+      transition: none;
+    }
+  }
+</style>

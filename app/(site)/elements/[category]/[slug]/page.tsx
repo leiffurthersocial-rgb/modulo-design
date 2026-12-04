@@ -37,6 +37,7 @@ export default async function ElementPage(props: PageProps<"/elements/[category]
 
   const react = await highlightFile(elementSourcePath(el))
   const html = el.html ? await highlightFile(elementHtmlPath(el)) : null
+  const theme = await highlightFile("styles/tokens/tailwind-theme.css")
   const related = elements
     .filter((e) => e.category === el.category && e.slug !== el.slug)
     .slice(0, 3)
@@ -118,6 +119,31 @@ export default async function ElementPage(props: PageProps<"/elements/[category]
                 : []),
               ...(html
                 ? [{ id: "html", label: "HTML / CSS", content: <CodeBlock source={html} /> }]
+                : []),
+              ...(theme
+                ? [
+                    {
+                      id: "setup",
+                      label: "Setup",
+                      content: (
+                        <div>
+                          <p className="mb-3 text-sm text-ink-2">
+                            Import this theme after{" "}
+                            <code className="font-mono text-xs">
+                              @import &quot;tailwindcss&quot;
+                            </code>{" "}
+                            and define the <code className="font-mono text-xs">--s-*</code>{" "}
+                            variables (copy them from any{" "}
+                            <Link href="/styles" className="underline underline-offset-2">
+                              style page
+                            </Link>
+                            ). Every element then works unchanged.
+                          </p>
+                          <CodeBlock source={theme} />
+                        </div>
+                      ),
+                    },
+                  ]
                 : []),
             ]}
           />

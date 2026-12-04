@@ -1,0 +1,59 @@
+/*
+ * Tailwind theme for Modulo elements.
+ *
+ * Every element's React + Tailwind code uses these utilities (`bg-s-surface`,
+ * `text-s-muted`, `rounded-s-btn`, `shadow-s-lg`, `font-s-display`, `ease-s`,
+ * `s-line`, `s-focus`…). Copy this file next to your own `@import "tailwindcss"`
+ * and define the `--s-*` variables (see any style file in styles/tokens/) and
+ * the elements work unchanged in your project.
+ */
+
+@theme inline {
+  --color-s-bg: var(--s-bg);
+  --color-s-bg-alt: var(--s-bg-alt);
+  --color-s-surface: var(--s-surface);
+  --color-s-surface-2: var(--s-surface-2);
+  --color-s-fg: var(--s-fg);
+  --color-s-muted: var(--s-fg-muted);
+  --color-s-border: var(--s-border);
+  --color-s-accent: var(--s-accent);
+  --color-s-accent-fg: var(--s-accent-fg);
+  --color-s-accent-2: var(--s-accent-2);
+  --color-s-ring: var(--s-ring);
+
+  --font-s-display: var(--s-font-display);
+  --font-s-body: var(--s-font-body);
+  --font-s-mono: var(--s-font-mono);
+
+  --radius-s-sm: var(--s-radius-sm);
+  --radius-s: var(--s-radius);
+  --radius-s-lg: var(--s-radius-lg);
+  --radius-s-btn: var(--s-radius-btn);
+
+  --shadow-s-sm: var(--s-shadow-sm);
+  --shadow-s: var(--s-shadow);
+  --shadow-s-lg: var(--s-shadow-lg);
+
+  --ease-s: var(--s-ease);
+}
+
+/* A border that respects the style's weight (hairline … thick brutalist). */
+@utility s-line {
+  border: max(1px, var(--s-border-width)) solid var(--s-border);
+}
+
+/* Visible keyboard focus in the style's ring colour. */
+@utility s-focus {
+  &:focus-visible {
+    outline: 2px solid var(--s-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Motion durations that collapse to zero under prefers-reduced-motion. */
+@utility duration-s {
+  transition-duration: var(--s-duration);
+}
+@utility duration-s-slow {
+  transition-duration: var(--s-duration-slow);
+}

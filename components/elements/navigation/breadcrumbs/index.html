@@ -1,0 +1,59 @@
+<!-- Breadcrumbs — plain HTML/CSS. Swap the separator via --sep. -->
+<nav aria-label="Breadcrumb" class="crumbs">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">Lighting</a></li>
+    <li><span aria-current="page">Halo Pendant</span></li>
+  </ol>
+</nav>
+
+<style>
+  .crumbs {
+    --sep: "/";
+    font: 0.875rem/1.4 var(--s-font-body, system-ui);
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .crumbs li {
+    display: flex;
+    align-items: center;
+  }
+  .crumbs li + li::before {
+    content: var(--sep);
+    padding-inline: 0.375rem;
+    color: var(--s-fg-muted, #52525b);
+    opacity: 0.6;
+  }
+  .crumbs a,
+  .crumbs [aria-current] {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.25rem;
+  }
+  .crumbs a {
+    color: var(--s-fg-muted, #52525b);
+    text-decoration: none;
+    border-radius: var(--s-radius-sm, 4px);
+  }
+  .crumbs a:hover {
+    color: var(--s-fg, #18181b);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .crumbs a:focus-visible {
+    outline: 2px solid var(--s-ring, #2563eb);
+    outline-offset: 2px;
+  }
+  .crumbs [aria-current] {
+    font-weight: 600;
+    color: var(--s-fg, #18181b);
+  }
+</style>

@@ -1,0 +1,72 @@
+<!-- Mesh gradient — plain HTML/CSS. Blurred blobs drift with transforms; static with reduced motion. -->
+<div class="mesh">
+  <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
+  <h2>Colour, in motion.</h2>
+</div>
+
+<style>
+  .mesh {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-height: 20rem;
+    border-radius: var(--s-radius-lg, 16px);
+    background: var(--s-bg, #fff);
+  }
+  .mesh h2 {
+    padding: 1rem 1.5rem;
+    border-radius: var(--s-radius-lg, 16px);
+    background: color-mix(in oklab, var(--s-bg, #fff) 70%, transparent);
+    backdrop-filter: blur(12px);
+    font: 700 clamp(2rem, 5vw, 3.25rem) / 1.05 var(--s-font-display, system-ui);
+  }
+  .blob {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    opacity: 0.6;
+    filter: blur(60px);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .a {
+    top: -25%;
+    left: -25%;
+    width: 70%;
+    aspect-ratio: 1;
+    background: var(--s-accent, #2563eb);
+  }
+  .b {
+    right: -25%;
+    bottom: -33%;
+    width: 75%;
+    aspect-ratio: 1;
+    background: var(--s-accent-2, #db2777);
+    animation-delay: -6s;
+  }
+  .c {
+    top: 25%;
+    left: 33%;
+    width: 45%;
+    aspect-ratio: 1;
+    background: var(--s-surface-2, #f4f4f5);
+    animation-delay: -12s;
+  }
+  @keyframes drift {
+    33% {
+      transform: translate(8%, 6%) scale(1.08);
+    }
+    66% {
+      transform: translate(-6%, 4%) scale(0.95);
+    }
+    to {
+      transform: translate(4%, -6%) scale(1.04);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blob {
+      animation: none;
+    }
+  }
+</style>

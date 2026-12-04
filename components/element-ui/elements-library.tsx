@@ -169,7 +169,11 @@ export function ElementsLibrary() {
       {results.length > 0 ? (
         <ul className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {results.map((e) => (
-            <li key={e.slug}>
+            <li
+              key={e.slug}
+              // Off-screen cards skip layout and paint; the padding keeps focus rings unclipped.
+              className="-m-1 p-1 [contain-intrinsic-size:auto_20rem] [content-visibility:auto]"
+            >
               <ElementCard element={e} style={style} />
             </li>
           ))}

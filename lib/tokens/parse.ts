@@ -114,6 +114,7 @@ export const CONTRAST_PAIRS: { fg: string; bg: string; min: number; label: strin
   { fg: "--s-fg", bg: "--s-bg-alt", min: 4.5, label: "Body text on alt canvas" },
   { fg: "--s-accent-fg", bg: "--s-accent", min: 4.5, label: "Button label on accent" },
   { fg: "--s-accent", bg: "--s-bg", min: 3, label: "Accent on canvas (UI)" },
+  { fg: "--s-accent", bg: "--s-surface", min: 3, label: "Accent on surface (UI)" },
 ]
 
 export function checkContrast(parsed: ParsedTokens): ContrastCheck[] {

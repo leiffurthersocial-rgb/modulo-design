@@ -1,0 +1,42 @@
+<!-- Skeleton — plain HTML/CSS. Shimmer is a translated pseudo-element; static with reduced motion. -->
+<div class="skel-card" aria-busy="true" aria-label="Loading article">
+  <span class="skel" style="aspect-ratio: 16/9"></span>
+  <span class="skel" style="height: 1.25rem; width: 75%; margin-top: 1rem"></span>
+  <span class="skel" style="height: 1rem; margin-top: 0.5rem"></span>
+  <span class="skel" style="height: 1rem; width: 83%; margin-top: 0.5rem"></span>
+</div>
+
+<style>
+  .skel-card {
+    max-width: 24rem;
+    padding: 1.25rem;
+    border: max(1px, var(--s-border-width, 1px)) solid var(--s-border, #d4d4d8);
+    border-radius: var(--s-radius-lg, 16px);
+    background: var(--s-surface, #fff);
+  }
+  .skel {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--s-radius-sm, 6px);
+    background: var(--s-surface-2, #f4f4f5);
+  }
+  .skel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+    animation: skel 1.4s infinite;
+  }
+  @keyframes skel {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skel::after {
+      display: none;
+    }
+  }
+</style>

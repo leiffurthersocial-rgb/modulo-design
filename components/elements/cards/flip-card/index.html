@@ -1,0 +1,91 @@
+<!-- Flip card — plain HTML/CSS/JS. A real button flips it; the hidden face is inert. -->
+<div class="flip">
+  <div class="flip-inner">
+    <div class="flip-face flip-front">
+      <h3>What colour is a polar bear’s skin?</h3>
+      <button type="button" data-flip>Reveal answer</button>
+    </div>
+    <div class="flip-face flip-back" inert>
+      <h3>Black.</h3>
+      <button type="button" data-flip>Flip back</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .flip {
+    perspective: 1000px;
+    width: 17rem;
+    font-family: var(--s-font-body, system-ui);
+  }
+  .flip-inner {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    transform-style: preserve-3d;
+    transition: transform 700ms var(--s-ease, ease);
+  }
+  .flip.is-flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+    border: max(1px, var(--s-border-width, 1px)) solid var(--s-border, #d4d4d8);
+    border-radius: var(--s-radius-lg, 16px);
+    backface-visibility: hidden;
+  }
+  .flip-front {
+    background: var(--s-surface, #fff);
+    color: var(--s-fg, #18181b);
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+    background: var(--s-accent, #2563eb);
+    color: var(--s-accent-fg, #fff);
+  }
+  .flip button {
+    min-height: 44px;
+    border: 1px solid currentColor;
+    border-radius: var(--s-radius-btn, 10px);
+    background: transparent;
+    color: inherit;
+    font: 600 0.9375rem var(--s-font-body, system-ui);
+    cursor: pointer;
+  }
+  .flip button:focus-visible {
+    outline: 2px solid var(--s-ring, #2563eb);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flip-inner,
+    .flip.is-flipped .flip-inner,
+    .flip-back {
+      transform: none;
+      transition: none;
+    }
+    .flip-back {
+      opacity: 0;
+    }
+    .flip.is-flipped .flip-back {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll(".flip").forEach((card) => {
+    const [front, back] = card.querySelectorAll(".flip-face")
+    card.querySelectorAll("[data-flip]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const flipped = card.classList.toggle("is-flipped")
+        front.inert = flipped
+        back.inert = !flipped
+        ;(flipped ? back : front).querySelector("button").focus()
+      }),
+    )
+  })
+</script>

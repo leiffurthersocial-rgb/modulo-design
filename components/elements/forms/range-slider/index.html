@@ -1,0 +1,68 @@
+<!-- Range slider — a native input, styled. Keyboard, touch and screen readers just work. -->
+<label for="brightness">Brightness</label>
+<input id="brightness" class="range" type="range" min="0" max="100" value="64" />
+<output for="brightness">64%</output>
+
+<style>
+  .range {
+    --pct: 64%;
+    width: 100%;
+    height: 44px;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--s-accent, #2563eb) var(--pct),
+      var(--s-surface-2, #e4e4e7) var(--pct)
+    );
+  }
+  .range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--s-surface-2, #e4e4e7);
+  }
+  .range::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--s-accent, #2563eb);
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -9px;
+    border-radius: 999px;
+    background: var(--s-surface, #fff);
+    border: 2px solid var(--s-accent, #2563eb);
+  }
+  .range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--s-surface, #fff);
+    border: 2px solid var(--s-accent, #2563eb);
+  }
+  .range:focus-visible {
+    outline: 2px solid var(--s-ring, #2563eb);
+    outline-offset: 4px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll(".range").forEach((input) => {
+    const out = document.querySelector(`output[for="${input.id}"]`)
+    const update = () => {
+      const pct = ((input.value - input.min) / (input.max - input.min)) * 100
+      input.style.setProperty("--pct", pct + "%")
+      input.setAttribute("aria-valuetext", input.value + "%")
+      if (out) out.textContent = input.value + "%"
+    }
+    input.addEventListener("input", update)
+    update()
+  })
+</script>

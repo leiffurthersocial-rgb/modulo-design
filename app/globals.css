@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens/index.css";
+@import "../styles/tokens/tailwind-theme.css";
 
 /*
  * Modulo chrome: a calm, neutral museum around the exhibits.
@@ -55,34 +56,6 @@
   --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-spring: var(--m-ease);
-
-  /* Style tokens (inside any [data-style] scope) */
-  --color-s-bg: var(--s-bg);
-  --color-s-bg-alt: var(--s-bg-alt);
-  --color-s-surface: var(--s-surface);
-  --color-s-surface-2: var(--s-surface-2);
-  --color-s-fg: var(--s-fg);
-  --color-s-muted: var(--s-fg-muted);
-  --color-s-border: var(--s-border);
-  --color-s-accent: var(--s-accent);
-  --color-s-accent-fg: var(--s-accent-fg);
-  --color-s-accent-2: var(--s-accent-2);
-  --color-s-ring: var(--s-ring);
-
-  --font-s-display: var(--s-font-display);
-  --font-s-body: var(--s-font-body);
-  --font-s-mono: var(--s-font-mono);
-
-  --radius-s-sm: var(--s-radius-sm);
-  --radius-s: var(--s-radius);
-  --radius-s-lg: var(--s-radius-lg);
-  --radius-s-btn: var(--s-radius-btn);
-
-  --shadow-s-sm: var(--s-shadow-sm);
-  --shadow-s: var(--s-shadow);
-  --shadow-s-lg: var(--s-shadow-lg);
-
-  --ease-s: var(--s-ease);
 }
 
 @layer base {

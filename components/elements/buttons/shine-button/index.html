@@ -1,0 +1,47 @@
+<!-- Shine button — plain HTML/CSS. The sweep is a transformed pseudo-element. -->
+<button class="shine" type="button">Start free trial</button>
+
+<style>
+  .shine {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: var(--s-radius-btn, 10px);
+    background: var(--s-accent, #2563eb);
+    color: var(--s-accent-fg, #fff);
+    font: 600 0.9375rem/1 var(--s-font-body, system-ui);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .shine::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: -50%;
+    width: 33%;
+    transform: skewX(-12deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    transition: transform 700ms ease-out;
+    pointer-events: none;
+  }
+  .shine:hover::before,
+  .shine:focus-visible::before,
+  .shine:active::before {
+    transform: translateX(450%) skewX(-12deg);
+  }
+  .shine:focus-visible {
+    outline: 2px solid var(--s-ring, #2563eb);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shine::before {
+      display: none;
+    }
+    .shine:hover {
+      filter: brightness(1.1);
+    }
+  }
+</style>

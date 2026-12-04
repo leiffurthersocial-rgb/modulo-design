@@ -1,0 +1,29 @@
+<!-- Animated link — plain HTML/CSS. Underline grows on hover and focus; always visible on touch. -->
+<p>
+  Read the <a class="grow-link" href="#">field notes</a> or
+  <a class="grow-link" href="#">write to us</a>.
+</p>
+
+<style>
+  .grow-link {
+    color: var(--s-fg, #18181b);
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat;
+    transition: background-size var(--s-duration, 200ms) var(--s-ease, ease);
+  }
+  .grow-link:hover,
+  .grow-link:focus-visible {
+    background-size: 100% 2px;
+  }
+  .grow-link:focus-visible {
+    outline: 2px solid var(--s-ring, #2563eb);
+    outline-offset: 2px;
+  }
+  /* No hover on touch screens: keep the underline so links stay obvious. */
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    .grow-link {
+      background-size: 100% 2px;
+      transition: none;
+    }
+  }
+</style>
